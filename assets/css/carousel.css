@@ -146,21 +146,26 @@
     width: min(100%, 552px);
     grid-template-columns: 44px minmax(0, 1fr) 44px;
     grid-template-areas:
-      "left card right"
-      ". flip .";
+      "card card card"
+      "left flip right";
     column-gap: 12px;
+    row-gap: 20px;
   }
 
   .carousel__card {
-    width: 100%;
+    width: min(100%, 353px);
     min-width: 0;
-    min-height: 240px;
     height: auto;
+    aspect-ratio: 353 / 420;
+    justify-self: center;
+  }
+
+  .carousel__btn_type_flip {
+    margin-top: 0;
   }
 
   .carousel__card_text {
     font-size: 24px;
     text-align: center;
   }
-
 }

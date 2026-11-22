@@ -38,7 +38,7 @@ function createDeckEl(item) {
 
       deckCard.remove();
 
-      // hash route to return home
+      // Return to the deck list after deleting the open deck.
       if (window.location.hash === `#deck/${item.id}`) {
         window.location.hash = "#home";
       }

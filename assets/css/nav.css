@@ -25,4 +25,10 @@
   .nav {
     padding-top: 0;
   }
+
+  .nav__links {
+    gap: 30px;
+    font-size: 20px;
+    line-height: 1;
+  }
 }

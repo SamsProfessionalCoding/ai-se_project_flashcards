@@ -46,6 +46,18 @@
     left: 20px;
     bottom: 80px;
     aspect-ratio: auto;
+    font-size: 18px;
+    border-radius: 8px;
+  }
+
+  .gallery_type_home .gallery__new-card-btn {
+    background-color: #1a1a1a;
+    color: #fff;
+  }
+
+  .gallery_type_home .gallery__new-card-btn:hover {
+    background-color: #333;
+    color: #fff;
   }
 
   .gallery__practice-btn {
@@ -55,9 +67,21 @@
     margin-bottom: 0;
   }
 
-  .gallery__new-card-btn_location_deck-view {
+  .gallery_type_deck-view .gallery__practice-btn {
+    left: calc(50% + 10px);
     right: 20px;
     bottom: 80px;
+  }
+
+  .gallery_type_deck-view .gallery__practice-btn,
+  .gallery_type_deck-view .gallery__new-card-btn_location_deck-view {
+    width: calc(50% - 30px);
+    box-sizing: border-box;
+  }
+
+  .gallery_type_deck-view .gallery__new-card-btn_location_deck-view {
     left: 20px;
+    right: calc(50% + 10px);
+    bottom: 80px;
   }
 }
