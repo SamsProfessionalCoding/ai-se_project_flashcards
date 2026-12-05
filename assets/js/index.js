@@ -7,6 +7,9 @@ import { openModal } from "./modal.js";
 // Variable declaration
 const deckTemplate = document.querySelector("#deck__template");
 const deckList = document.querySelector(".gallery__list");
+const newDeckButton = document.querySelector(
+  "#home .gallery__new-card-btn",
+);
 
 function createDeckEl(item) {
   const deckCard = deckTemplate.content.firstElementChild.cloneNode(true);
@@ -59,13 +62,20 @@ decks.forEach(renderDeckEl);
 // Hash Routing
 // Hash variable declaration
 const homeView = document.querySelector("#home");
+const newDeckView = document.querySelector("#new-deck-view");
 const mainContent = document.querySelector("#page__main-content");
 const carouselView = document.querySelector(".carousel");
 const deckDetailView = document.querySelector("#deck-view");
 const notFoundView = document.querySelector("#not-found");
 const page = document.querySelector(".page");
 const practiceButton = deckDetailView.querySelector(".gallery__practice-btn");
-const views = [homeView, carouselView, deckDetailView, notFoundView];
+const views = [
+  homeView,
+  newDeckView,
+  carouselView,
+  deckDetailView,
+  notFoundView,
+];
 let currentDeck = null;
 
 function showView(currentSection, display) {
@@ -80,6 +90,10 @@ practiceButton.addEventListener("click", (event) => {
   if (currentDeck) {
     window.location.hash = `#carousel/${currentDeck.id}`;
   }
+});
+
+newDeckButton.addEventListener("click", () => {
+  window.location.hash = "#new-deck-view";
 });
 
 function updateDeckCardCount(deck) {
@@ -107,6 +121,7 @@ function renderRoute() {
   // The hash includes "#", so remove it with slice(1) and then check its route.
   const hash = window.location.hash.slice(1);
   const isHomeRoute = hash === "" || hash === "home";
+  const isNewDeckRoute = hash === "new-deck-view";
   const isCarouselRoute = hash.startsWith("carousel/");
   const isDeckRoute = hash.startsWith("deck/");
 
@@ -122,9 +137,9 @@ function renderRoute() {
   const showCarousel = isCarouselRoute && currentDeck;
   const showDeckView = isDeckRoute && currentDeck;
 
-  if (showCarousel || (!isHomeRoute && !showDeckView)) {
+  if (showCarousel || (!isHomeRoute && !isNewDeckRoute && !showDeckView)) {
     page.classList.add("page_no-mobile-bar");
-  } else if (isHomeRoute) {
+  } else {
     page.classList.remove("page_no-mobile-bar");
   }
 
@@ -136,6 +151,8 @@ function renderRoute() {
 
   if (isHomeRoute) {
     showView(homeView, "");
+  } else if (isNewDeckRoute) {
+    showView(newDeckView, "");
   } else if (showCarousel) {
     showView(carouselView, "flex");
   } else if (showDeckView) {
