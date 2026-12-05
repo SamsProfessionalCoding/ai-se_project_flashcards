@@ -7,9 +7,7 @@ import { openModal } from "./modal.js";
 // Variable declaration
 const deckTemplate = document.querySelector("#deck__template");
 const deckList = document.querySelector(".gallery__list");
-const newDeckButton = document.querySelector(
-  "#home .gallery__new-card-btn",
-);
+const newDeckButton = document.querySelector("#home .gallery__new-card-btn");
 
 function createDeckEl(item) {
   const deckCard = deckTemplate.content.firstElementChild.cloneNode(true);
