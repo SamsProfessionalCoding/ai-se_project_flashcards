@@ -3,6 +3,7 @@ import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { openModal } from "./modal.js";
+import { disableSubmitBtn } from "./new-deck-view.js";
 
 // Variable declaration
 const deckTemplate = document.querySelector("#deck__template");
@@ -151,6 +152,7 @@ function renderRoute() {
     showView(homeView, "");
   } else if (isNewDeckRoute) {
     showView(newDeckView, "");
+    disableSubmitBtn();
   } else if (showCarousel) {
     showView(carouselView, "flex");
   } else if (showDeckView) {
