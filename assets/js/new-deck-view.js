@@ -19,7 +19,7 @@ function normalizeColor(color) {
   return "#" + hex.toLowerCase();
 }
 
-// Declare more variables
+// Declare more variables for the HTML capturing
 const form = document.querySelector("#new-deck-form");
 const submitBtn = form.querySelector('button[type="submit"]');
 const textarea = form.querySelector("textarea");
@@ -28,7 +28,7 @@ function disableSubmitBtn() {
   submitBtn.disabled = false;
 }
 
-// prevent default event and list form details in variables
+// prevent default event and list form details in variables //
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
