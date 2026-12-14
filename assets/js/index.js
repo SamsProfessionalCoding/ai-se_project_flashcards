@@ -117,7 +117,7 @@ function deleteCard(deck, card) {
 }
 
 function renderRoute() {
-  // The hash includes "#", so remove it with slice(1) and then check its route.
+  // The hash includes "#", so we remove it with slice(1) and then check its route.
   const hash = window.location.hash.slice(1);
   const isHomeRoute = hash === "" || hash === "home";
   const isNewDeckRoute = hash === "new-deck-view";

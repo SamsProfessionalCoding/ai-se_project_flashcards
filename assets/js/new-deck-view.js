@@ -1,3 +1,5 @@
+import { decks } from "./decks.js";
+
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 
 function slugify(str) {
@@ -17,22 +19,34 @@ function normalizeColor(color) {
   return "#" + hex.toLowerCase();
 }
 
-const form = document.querySelector("#new-deck-form, .new-deck-form, form");
-
-const submitBtn = document.querySelector(
-  "#submit-btn, #submit-button, [data-submit-button], " +
-    "form button[type='submit']",
-);
-
-const textarea = document.querySelector(
-  "#deck-json, #json-input, .new-deck-form textarea, " +
-    "textarea[name='deck'], textarea",
-);
+// Declare more variables
+const form = document.querySelector("#new-deck-form");
+const submitBtn = form.querySelector('button[type="submit"]');
+const textarea = form.querySelector("textarea");
 
 function disableSubmitBtn() {
-  if (submitBtn) {
-    submitBtn.disabled = false;
-  }
+  submitBtn.disabled = false;
 }
+
+// prevent default event and list form details in variables
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.target);
+  const values = Object.fromEntries(formData);
+  const jsonData = JSON.parse(textarea.value);
+  const name = jsonData.name;
+  const color = normalizeColor(values.color);
+  const id = `${slugify(name)}-${Date.now()}`;
+
+  decks.push({
+    id,
+    color,
+    name,
+    cards: jsonData.cards,
+  });
+
+  window.location.hash = `deck/${id}`;
+});
 
 export { disableSubmitBtn, slugify, normalizeColor };
