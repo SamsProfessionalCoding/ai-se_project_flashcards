@@ -228,9 +228,43 @@
         </div>
       </div>
     </div>
+    <div id="error-modal" class="modal">
+      <div class="modal__container">
+        <p class="modal__text">Invalid deck JSON. Please try again.</p>
+        <div class="modal__buttons">
+          <button type="button" class="modal__btn modal__btn_type_confirm">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
     <footer id="footer" class="footer">
       <p class="footer__text">&copy;2026 Samuel Moore</p>
     </footer>
     <script type="module" src="./assets/js/index.js"></script>
   </body>
 </html>
+
+<style>
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      visibility 0.3s,
+      opacity 0.3s;
+  }
+
+  .modal_visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
