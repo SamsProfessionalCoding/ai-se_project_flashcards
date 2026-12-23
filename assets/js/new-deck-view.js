@@ -49,4 +49,15 @@ form.addEventListener("submit", (e) => {
   window.location.hash = `deck/${id}`;
 });
 
+// Error modal //
+const errorModal = document.querySelector("#error-modal");
+const errorModalCloseButton = errorModal.querySelector(
+  ".modal__btn_type_confirm",
+);
+const errorModalMessage = errorModal.querySelector(".modal__error");
+
+errorModalCloseButton.addEventListener("click", () => {
+  errorModal.classList.remove("modal_visible");
+});
+
 export { disableSubmitBtn, slugify, normalizeColor };

@@ -230,7 +230,7 @@
     </div>
     <div id="error-modal" class="modal">
       <div class="modal__container">
-        <p class="modal__text">Invalid deck JSON. Please try again.</p>
+        <p class="modal__text modal__error"></p>
         <div class="modal__buttons">
           <button type="button" class="modal__btn modal__btn_type_confirm">
             OK
@@ -272,3 +272,15 @@
     background-color: #ffaea5;
   }
 </style>
+
+<script>
+  const errorModal = document.querySelector("#error-modal");
+  const errorModalCloseButton = errorModal.querySelector(
+    ".modal__btn_type_confirm",
+  );
+  const errorModalMessage = errorModal.querySelector(".modal__error");
+
+  errorModalCloseButton.addEventListener("click", () => {
+    errorModal.classList.remove("modal_visible");
+  });
+</script>
